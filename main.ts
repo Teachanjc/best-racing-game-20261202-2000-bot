@@ -6,7 +6,10 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const root = dirname(fileURLToPath(import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(out, { recursive: true });
-for (const name of ['game', 'screenshots', 'dossier.json']) {
+for (const name of ['game', 'screenshots']) {
+  if (!existsSync(join(root, name))) throw new Error(`missing ${name} in ${root}`);
+}
+for (const name of ['game', 'screenshots']) {
   const target = join(out, name);
   if (existsSync(target)) rmSync(target, { recursive: true, force: true });
 }
